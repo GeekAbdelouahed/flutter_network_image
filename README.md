@@ -2,15 +2,57 @@
 
 flutter_network_image is a flutter package that provides an ImageProvider that automatically retries failed network image loads, ensuring smooth image loading on mobile and web platforms.
 
-Example:
+## Usage
 
 ```dart
 Image(
-  image: NetworkImageProvider(
-  'https://image.com/avatar.png',
-  retryWhen: (Attempt attempt) => attempt.counter < 10,
-),
+  image: NetworkImageProvider('https://image.com/avatar.png'),
+)
 ```
+
+By default a failed load is retried up to 3 times, except for permanent HTTP errors (4xx other than 408/429).
+
+## Retrying
+
+```dart
+NetworkImageProvider(
+  url,
+  // Decide when to retry. `attempt` has counter, totalDuration, error, stackTrace.
+  retryWhen: (Attempt attempt) =>
+      attempt.counter < 10 && !NetworkImageRetry.isPermanentError(attempt.error),
+  // Exponential backoff with jitter (or use a fixed `retryAfter`).
+  retryDelay: NetworkImageRetry.exponentialBackoff(
+    initial: const Duration(seconds: 1),
+    max: const Duration(seconds: 30),
+  ),
+)
+```
+
+Pass `retryWhen: null` to disable retries.
+
+## Caching
+
+Images are cached on disk via [flutter_cache_manager](https://pub.dev/packages/flutter_cache_manager). To customise it, pass your own cache manager:
+
+```dart
+final cacheManager = CacheManager(
+  Config('myImages', stalePeriod: const Duration(days: 7), maxNrOfCacheObjects: 100),
+);
+
+NetworkImageProvider(
+  url,
+  httpClient: NetworkImageClient(cacheManager: cacheManager),
+);
+```
+
+Remove images from the cache:
+
+```dart
+await provider.evictFromDisk();              // one image
+await const NetworkImageClient().clearCache(); // everything
+```
+
+You can also implement `BaseNetworkImageClient` for full control.
 
 ## LICENSE
 

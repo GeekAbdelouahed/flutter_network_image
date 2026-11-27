@@ -27,6 +27,7 @@ class MyApp extends StatelessWidget {
             image: NetworkImageProvider(
               'https://example.com/image.png',
               retryWhen: (Attempt attempt) => attempt.counter < 10,
+              retryDelay: NetworkImageRetry.exponentialBackoff(),
             ),
             loadingBuilder: (context, child, loadingProgress) {
               if (loadingProgress == null) {
