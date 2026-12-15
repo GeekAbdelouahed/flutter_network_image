@@ -45,7 +45,7 @@ void main() {
       final Completer<void> done = Completer<void>();
       provider.resolve(ImageConfiguration.empty).addListener(
             ImageStreamListener(
-              (_, __) => done.complete(),
+              (_, _) => done.complete(),
               onError: (e, _) => done.completeError(e),
             ),
           );
@@ -67,7 +67,7 @@ void main() {
       final Completer<Object> failed = Completer<Object>();
       provider.resolve(ImageConfiguration.empty).addListener(
             ImageStreamListener(
-              (_, __) {},
+              (_, _) {},
               onError: (e, _) => failed.complete(e),
             ),
           );
