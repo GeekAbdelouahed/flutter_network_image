@@ -1,3 +1,13 @@
+## 0.3.0
+
+### Breaking changes
+
+- Updated `flutter_cache_manager` to `^3.6.0`. Minimum SDK is now Dart 3.12 / Flutter 3.44, as that release requires.
+
+### Changed
+
+- Verified on Flutter 3.50 / Dart 3.14. Example app migrated to `material_ui` and `cupertino_icons` 2.
+
 ## 0.2.0
 
 ### Breaking changes
